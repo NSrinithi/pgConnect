@@ -5,15 +5,20 @@ const fs = require("fs");
 const path = require("path");
 require("dotenv").config();
 const { BuildFree } = require("buildfree");
-
-const { CMSX_API_KEY, JWT_SECRET, OWNER_EMAIL, OWNER_PASSWORD, PORT = 5000 } = process.env;
+const cors = require("cors");
+const { CMSX_API_KEY, JWT_SECRET, OWNER_EMAIL, OWNER_PASSWORD } = process.env;
 if (!JWT_SECRET || !OWNER_EMAIL || !OWNER_PASSWORD) {
   throw new Error("Set JWT_SECRET, OWNER_EMAIL and OWNER_PASSWORD in .env");
 }
 
 const app = express();
+app.use(cors({
+  origin: process.env.FRONTEND_URL,
+  methods: ["GET", "POST"],
+  allowedHeaders: ["Content-Type", "Authorization"]
+}));
+
 app.use(express.json());
-app.use(express.static(path.join(__dirname, "../client/dist")));
 const buildfree = new BuildFree({ apiKey: CMSX_API_KEY });
 
 const file = path.join(__dirname, "users.json");
@@ -52,7 +57,12 @@ app.post("/api/login", async (req, res) => {
   if (!user || !(await bcrypt.compare(password, user.hash))) {
     return res.status(401).json({ error: "Wrong email or password" });
   }
-  const tenant = await findTenant(email);
+  const tenant = await findTenant(email); \
+  if (!tenant) {
+    return res.status(403).json({
+      error: "Tenant record not found. Contact the owner."
+    });
+  }
   console.log(tenant);
   res.json(login(email, "tenant", tenant.data.name));
 });
@@ -111,8 +121,10 @@ app.post("/api/complaints", async (req, res) => {
   });
   // Keep a copy so the owner can see it in the app
   writeComplaints([
-    { id: Date.now().toString(), name: me.data.name, roomnumber: me.data.roomnumber,
-      description, date: new Date().toISOString(), status: "Open" },
+    {
+      id: Date.now().toString(), name: me.data.name, roomnumber: me.data.roomnumber,
+      description, date: new Date().toISOString(), status: "Open"
+    },
     ...readComplaints(),
   ]);
   res.json(result);
@@ -122,5 +134,13 @@ app.use((error, req, res, next) => {
   console.error(error);
   res.status(500).json({ error: "Something went wrong on the server" });
 });
+app.get("/health", (req, res) => {
+  res.json({
+    status: "ok",
+    service: "PGConnect API"
+  });
+});
 
-app.listen(PORT, () => console.log(`Server is running on port ${PORT}`));
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Server is running on port ${PORT}`);
+});
