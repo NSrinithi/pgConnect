@@ -15,6 +15,8 @@ const pages = {
   complaints: "Complaints",
 };
 
+const API_URL = import.meta.env.VITE_API_URL;
+
 // BuildFree may nest fields under data or fields
 const fieldsOf = (r) => ({
   ...(r.data ?? r.fields ?? r),
@@ -115,7 +117,7 @@ function Dashboard({ user, logout }) {
       error: "",
     });
 
-    fetch(`/api/${page}`, {
+    fetch(`${API_URL}/api/${page}`, {
       headers: {
         Authorization: `Bearer ${user.token}`,
       },
@@ -477,7 +479,7 @@ function Rent({ rows, user }) {
   useEffect(() => {
     if (!owner) return;
 
-    fetch("/api/tenants", {
+    fetch(`${API_URL}/api/tenants`, {
       headers: {
         Authorization: `Bearer ${user.token}`,
       },
