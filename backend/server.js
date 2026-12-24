@@ -57,7 +57,7 @@ app.post("/api/login", async (req, res) => {
   if (!user || !(await bcrypt.compare(password, user.hash))) {
     return res.status(401).json({ error: "Wrong email or password" });
   }
-  const tenant = await findTenant(email); \
+  const tenant = await findTenant(email); 
   if (!tenant) {
     return res.status(403).json({
       error: "Tenant record not found. Contact the owner."
