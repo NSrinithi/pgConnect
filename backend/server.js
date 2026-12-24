@@ -17,7 +17,7 @@ app.use(cors({
   methods: ["GET", "POST"],
   allowedHeaders: ["Content-Type", "Authorization"]
 }));
-
+const PORT = process.env.PORT || 5000;
 app.use(express.json());
 const buildfree = new BuildFree({ apiKey: CMSX_API_KEY });
 
