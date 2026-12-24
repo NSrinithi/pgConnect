@@ -1,0 +1,621 @@
+
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap");
+
+@import "tailwindcss";
+
+/* =========================================
+   1. GLOBAL STYLES
+========================================= */
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-width: 320px;
+    min-height: 100vh;
+    background: #f4f6fb;
+    color: #1b2140;
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+    font-weight: 800;
+  }
+
+  h2 {
+    margin: 24px 0 16px;
+    font-size: 1.35rem;
+    font-weight: 800;
+  }
+}
+
+/* =========================================
+   2. MAIN APP LAYOUT
+========================================= */
+
+.app-layout {
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+  padding: 32px 40px 32px 288px;
+}
+
+.dashboard-content {
+  width: 100%;
+  min-width: 0;
+}
+
+.dashboard-content > p {
+  margin-top: 8px;
+}
+
+/* =========================================
+   3. DESKTOP SIDEBAR
+========================================= */
+
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 100;
+
+  width: 248px;
+  height: 100dvh;
+
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+
+  padding: 28px 16px;
+
+  background: #1b2140;
+  color: #fff;
+}
+
+.sidebar h1 {
+  padding: 0 14px;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.sidebar nav {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+}
+
+/* =========================================
+   4. BUTTONS
+========================================= */
+
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 9px 18px;
+  background: #1b2140;
+  color: #fff;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+button:hover {
+  filter: brightness(1.2);
+}
+
+button:focus-visible {
+  outline: 3px solid #e8a317;
+  outline-offset: 2px;
+}
+
+.sidebar nav button {
+  flex-shrink: 0;
+  text-align: left;
+  padding: 12px 14px;
+  background: transparent;
+  color: #c3c9e4;
+}
+
+.sidebar nav button:hover {
+  background: #2a3158;
+}
+
+.sidebar nav button[aria-pressed="true"] {
+  background: #e8a317;
+  color: #1b2140;
+  font-weight: 800;
+}
+
+.sidebar nav .logout-btn {
+  margin-top: auto;
+  border: 1px solid #454d78;
+  background: transparent;
+}
+
+/* =========================================
+   5. MOBILE TOP HEADER
+========================================= */
+
+.mobile-topbar {
+  display: none;
+}
+
+.mobile-menu-btn {
+  display: none;
+}
+
+/* =========================================
+   6. ROOM CARDS
+========================================= */
+
+.rooms {
+  list-style: none;
+  padding: 0;
+
+  display: grid;
+  gap: 16px;
+
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(100%, 240px), 1fr)
+  );
+}
+
+.rooms li {
+  min-width: 0;
+
+  display: grid;
+  gap: 8px;
+  align-content: start;
+
+  padding: 22px;
+
+  background: #fff;
+  border-radius: 16px;
+
+  box-shadow:
+    0 1px 3px #1b214014,
+    0 8px 24px #1b21400f;
+
+  overflow-wrap: anywhere;
+}
+
+.rooms strong {
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.rooms small {
+  color: #69708f;
+}
+
+.rooms span {
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   7. BED AVAILABILITY
+========================================= */
+
+.beds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.beds i {
+  width: 28px;
+  height: 38px;
+  flex-shrink: 0;
+
+  border: 2px dashed #9aa1c0;
+  border-radius: 10px 10px 4px 4px;
+}
+
+.beds i.taken {
+  border: 0;
+  background: #e8a317;
+}
+
+/* =========================================
+   8. TABLES
+========================================= */
+
+.scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+
+  background: #fff;
+  border-radius: 16px;
+
+  box-shadow:
+    0 1px 3px #1b214014,
+    0 8px 24px #1b21400f;
+}
+
+table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 14px 20px;
+  white-space: nowrap;
+}
+
+th {
+  font-size: 0.85rem;
+  color: #69708f;
+  background: #fafbfe;
+}
+
+tbody tr {
+  border-top: 1px solid #edeff6;
+}
+
+tbody tr:hover {
+  background: #fafbfe;
+}
+
+/* =========================================
+   9. RENT STATUS
+========================================= */
+
+.badge {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 99px;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.badge.ok {
+  background: #e3f5e9;
+  color: #17663a;
+}
+
+.badge.wait {
+  background: #fdf1d6;
+  color: #835800;
+}
+
+.badge.late {
+  background: #fde7e7;
+  color: #a31d1d;
+}
+
+/* =========================================
+   10. DASHBOARD FORMS
+========================================= */
+
+.dashboard-content > form {
+  width: 100%;
+  max-width: 650px;
+  padding: 24px;
+
+  background: #fff;
+  border-radius: 16px;
+
+  box-shadow: 0 4px 20px #1b21400f;
+}
+
+.dashboard-content input,
+.dashboard-content select,
+.dashboard-content textarea {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* =========================================
+   11. TABLET
+   761px - 1024px
+========================================= */
+
+@media (min-width: 761px) and (max-width: 1024px) {
+
+  .app-layout {
+    padding: 28px 24px 28px 272px;
+  }
+
+  .sidebar {
+    width: 232px;
+    padding: 24px 14px;
+  }
+
+  .rooms {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rooms li {
+    padding: 18px;
+  }
+}
+
+/* =========================================
+   12. MOBILE RESPONSIVENESS
+   MAX 760px
+========================================= */
+
+@media (max-width: 760px) {
+
+  /* Main app */
+  .app-layout {
+    width: 100%;
+    min-height: 100vh;
+    padding: 0 16px 24px;
+  }
+
+  /* Mobile brand header */
+  .mobile-topbar {
+    display: flex;
+
+    position: sticky;
+    top: 0;
+    z-index: 200;
+
+    width: calc(100% + 32px);
+    margin: 0 -16px 24px;
+    padding: 12px 18px;
+
+    align-items: center;
+    justify-content: space-between;
+
+    background: #1b2140;
+    box-shadow: 0 3px 12px #1b21401a;
+  }
+
+  .mobile-topbar h1 {
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+
+  /* Hamburger button */
+  .mobile-menu-btn {
+    display: flex;
+
+    width: 44px;
+    height: 44px;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    border: 1px solid #454d78;
+    border-radius: 10px;
+
+    background: #2a3158;
+    color: #fff;
+
+    font-size: 25px;
+    line-height: 1;
+  }
+
+  .mobile-menu-btn:hover {
+    background: #454d78;
+  }
+
+  /* Off-canvas sidebar */
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+
+    width: 270px;
+    max-width: 85vw;
+    height: 100dvh;
+
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+
+    padding: 28px 16px;
+
+    transform: translateX(-105%);
+    visibility: hidden;
+
+    transition:
+      transform 0.3s ease,
+      visibility 0.3s ease;
+
+    z-index: 300;
+    box-shadow: none;
+  }
+
+  /* Open sidebar */
+  .sidebar.sidebar-open {
+    transform: translateX(0);
+    visibility: visible;
+
+    box-shadow: 8px 0 30px #0003;
+  }
+
+  .sidebar h1 {
+    padding: 0 14px;
+    margin-bottom: 0;
+    color: #fff;
+  }
+
+  .sidebar nav {
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .sidebar nav button {
+    width: 100%;
+    flex-shrink: 0;
+    text-align: left;
+  }
+
+  .sidebar nav .logout-btn {
+    margin-top: auto;
+  }
+
+  /* Dark overlay */
+  .sidebar-overlay {
+    position: fixed;
+    inset: 0;
+
+    display: block;
+
+    background: rgba(10, 15, 35, 0.55);
+
+    z-index: 250;
+    animation: fadeIn 0.25s ease;
+  }
+
+  /* Dashboard content */
+  .dashboard-content {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .dashboard-content h2 {
+    font-size: 1.2rem;
+    margin-top: 20px;
+  }
+
+  /* Room cards */
+  .rooms {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .rooms li {
+    padding: 18px;
+  }
+
+  .rooms strong {
+    font-size: 2rem;
+  }
+
+  /* Tables */
+  .scroll {
+    border-radius: 12px;
+  }
+
+  th,
+  td {
+    padding: 12px 14px;
+    font-size: 0.85rem;
+  }
+
+  /* Forms */
+  .dashboard-content > form {
+    padding: 18px;
+  }
+}
+
+/* =========================================
+   13. SMALL MOBILE
+   MAX 400px
+========================================= */
+
+@media (max-width: 400px) {
+
+  .app-layout {
+    padding: 0 12px 20px;
+  }
+
+  .mobile-topbar {
+    width: calc(100% + 24px);
+    margin: 0 -12px 20px;
+    padding: 11px 14px;
+  }
+
+  .mobile-topbar h1 {
+    font-size: 1.35rem;
+  }
+
+  .mobile-menu-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 22px;
+  }
+
+  .sidebar {
+    width: 260px;
+  }
+
+  .rooms li {
+    padding: 15px;
+  }
+
+  .dashboard-content > form {
+    padding: 14px;
+  }
+}
+
+/* =========================================
+   14. LARGE DESKTOP
+   1440px+
+========================================= */
+
+@media (min-width: 1440px) {
+
+  .app-layout {
+    padding-right: 64px;
+    padding-left: 300px;
+  }
+
+  .rooms {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* =========================================
+   15. ANIMATIONS
+========================================= */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .sidebar {
+    transition: none;
+  }
+
+  .sidebar-overlay {
+    animation: none;
+  }
+}
