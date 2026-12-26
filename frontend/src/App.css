@@ -814,3 +814,23 @@ tbody tr:hover {
     height: 42px;
   }
 }
+
+/* Remove unwanted email underlines on mobile */
+.tenant-card-details p span,
+.tenant-card-details p strong,
+.tenant-card-details a,
+.tenant-card-details a:visited,
+a[x-apple-data-detectors] {
+  text-decoration: none !important;
+  -webkit-text-decoration: none !important;
+  color: inherit;
+}
+
+/* Preserve normal text colors */
+.tenant-card-details p span {
+  color: #788398;
+}
+
+.tenant-card-details p strong {
+  color: #101b35;
+}
