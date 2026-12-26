@@ -541,3 +541,276 @@ tbody tr:hover {
     transition-duration: .01ms !important;
   }
 }
+
+/* TENANT RESPONSIVE VIEW */
+
+.tenant-mobile-list {
+  display: none;
+}
+
+.tenant-mobile-card {
+  background: #fff;
+  border: 1px solid #e8edf4;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 4px 15px #101b3508;
+}
+
+.tenant-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.tenant-card-heading h3 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #101b35;
+  overflow-wrap: anywhere;
+}
+
+.tenant-card-heading span {
+  background: #f8efdF;
+  color: #805b20;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+.tenant-card-details {
+  display: grid;
+  gap: 12px;
+  padding-top: 14px;
+}
+
+.tenant-card-details p {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.tenant-card-details p span {
+  color: #788398;
+  font-size: .78rem;
+}
+
+.tenant-card-details p strong {
+  color: #101b35;
+  font-size: .9rem;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+@media (max-width: 760px) {
+  .dashboard-content {
+    padding: 16px 0 !important;
+  }
+
+  .dashboard-content > div:first-child {
+    margin-bottom: 22px !important;
+    gap: 12px;
+  }
+
+  .dashboard-content > div:first-child > div:last-child {
+    padding: 10px 14px;
+  }
+
+  .tenant-table {
+    display: none;
+  }
+
+  .tenant-mobile-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+/* =========================================
+   RENT MANAGEMENT RESPONSIVE DESIGN
+========================================= */
+
+.rent-mobile-list {
+  display: none;
+}
+
+.rent-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px;
+  margin-bottom: 22px;
+  background: #101b35;
+  color: white;
+  border-radius: 16px;
+  box-shadow: 0 5px 18px #101b351a;
+}
+
+.rent-summary span {
+  color: #d5dbea;
+  font-size: .9rem;
+}
+
+.rent-summary h2 {
+  margin: 8px 0 0;
+  color: white;
+  font-size: 1.8rem;
+}
+
+.rent-summary-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #d6ad60;
+  color: #101b35;
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.rent-overdue-alert {
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #fde7e7;
+  color: #a31d1d;
+  font-size: .9rem;
+}
+
+.rent-reminder {
+  display: inline-block;
+  color: #9b6b16;
+  font-size: .88rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.rent-mobile-card {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #e8edf4;
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 4px 15px #101b3508;
+}
+
+.rent-card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.rent-card-heading h3 {
+  margin-top: 5px;
+  color: #101b35;
+  font-size: 1.1rem;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.rent-label,
+.rent-card-amount span,
+.rent-card-details p span {
+  color: #788398;
+  font-size: .76rem;
+}
+
+.rent-card-amount {
+  display: grid;
+  gap: 5px;
+  padding: 16px 0;
+}
+
+.rent-card-amount strong {
+  color: #101b35;
+  font-size: 1.65rem;
+  font-weight: 800;
+}
+
+.rent-card-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #edf0f5;
+}
+
+.rent-card-details p {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.rent-card-details p strong {
+  color: #101b35;
+  font-size: .88rem;
+  overflow-wrap: anywhere;
+}
+
+.rent-card-action {
+  margin-top: 16px;
+  padding-top: 13px;
+  border-top: 1px solid #edf0f5;
+}
+
+.rent-card-action .rent-reminder {
+  display: block;
+  width: fit-content;
+  min-height: 40px;
+  padding: 10px 14px;
+  border-radius: 9px;
+  background: #f8efdf;
+  text-decoration: none;
+}
+
+/* Mobile */
+@media (max-width: 760px) {
+  .rent-table {
+    display: none;
+  }
+
+  .rent-mobile-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .rent-summary {
+    padding: 18px;
+    margin-bottom: 18px;
+  }
+
+  .rent-summary h2 {
+    font-size: 1.55rem;
+  }
+
+  .rent-mobile-card {
+    padding: 16px;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 400px) {
+  .rent-card-heading {
+    flex-wrap: wrap;
+  }
+
+  .rent-card-details {
+    grid-template-columns: 1fr;
+  }
+
+  .rent-summary-icon {
+    width: 42px;
+    height: 42px;
+  }
+}

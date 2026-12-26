@@ -401,6 +401,7 @@ function Rooms({ rows }) {
 // TENANTS
 // =====================================
 
+
 function Tenants({ rows }) {
   return (
     <>
@@ -409,10 +410,9 @@ function Tenants({ rows }) {
         {rows.length === 1 ? "tenant" : "tenants"}
       </h2>
 
-      <div className="scroll">
-
+      {/* Desktop and tablet table */}
+      <div className="scroll tenant-table">
         <table>
-
           <thead>
             <tr>
               <th>Name</th>
@@ -424,9 +424,7 @@ function Tenants({ rows }) {
           </thead>
 
           <tbody>
-
             {rows.map((t, i) => (
-
               <tr key={t.recordId || i}>
                 <td>{t.name}</td>
                 <td>{t.roomnumber}</td>
@@ -434,17 +432,43 @@ function Tenants({ rows }) {
                 <td>{t.email}</td>
                 <td>{day(t.joindate)}</td>
               </tr>
-
             ))}
-
           </tbody>
-
         </table>
+      </div>
 
+      {/* Mobile tenant cards */}
+      <div className="tenant-mobile-list">
+        {rows.map((t, i) => (
+          <article className="tenant-mobile-card" key={t.recordId || i}>
+            <div className="tenant-card-heading">
+              <h3>{t.name}</h3>
+              <span>{t.roomnumber}</span>
+            </div>
+
+            <div className="tenant-card-details">
+              <p>
+                <span>Phone</span>
+                <strong>{t.phone}</strong>
+              </p>
+
+              <p>
+                <span>Email</span>
+                <strong>{t.email}</strong>
+              </p>
+
+              <p>
+                <span>Joined</span>
+                <strong>{day(t.joindate) || "—"}</strong>
+              </p>
+            </div>
+          </article>
+        ))}
       </div>
     </>
   );
 }
+
 
 // =====================================
 // ANNOUNCEMENTS
@@ -480,6 +504,7 @@ function Announcements({ rows }) {
 // RENT MANAGEMENT
 // =====================================
 
+
 function Rent({ rows, user }) {
   const owner = user.role === "owner";
 
@@ -494,9 +519,7 @@ function Rent({ rows, user }) {
         Authorization: `Bearer ${user.token}`,
       },
     })
-      .then((res) => (
-        res.ok ? res.json() : []
-      ))
+      .then((res) => (res.ok ? res.json() : []))
       .then((list) => {
         if (!Array.isArray(list)) return;
 
@@ -509,7 +532,7 @@ function Rent({ rows, user }) {
           )
         );
       })
-      .catch(() => { });
+      .catch(() => {});
   }, [owner, user.token]);
 
   // Payment status
@@ -521,7 +544,6 @@ function Rent({ rows, user }) {
     if (!unpaid(r) || !r.duedate) return false;
 
     const dueDate = new Date(r.duedate);
-
     dueDate.setHours(0, 0, 0, 0);
 
     const today = new Date();
@@ -532,10 +554,7 @@ function Rent({ rows, user }) {
 
   const due = rows
     .filter(unpaid)
-    .reduce(
-      (sum, r) => sum + Number(r.amount || 0),
-      0
-    );
+    .reduce((sum, r) => sum + Number(r.amount || 0), 0);
 
   const late = rows.filter(overdue).length;
 
@@ -554,7 +573,7 @@ function Rent({ rows, user }) {
 
     return (
       <a
-        className="underline"
+        className="rent-reminder"
         href={`mailto:${email}?subject=${encodeURIComponent(
           "Rent reminder"
         )}&body=${encodeURIComponent(body)}`}
@@ -564,78 +583,112 @@ function Rent({ rows, user }) {
     );
   };
 
+  const statusLabel = (r) =>
+    overdue(r) ? "Overdue" : r.status || "Pending";
+
+  const statusClass = (r) =>
+    overdue(r) ? "late" : unpaid(r) ? "wait" : "ok";
+
   return (
     <>
-      <h2>{rupees(due)} unpaid</h2>
+      {/* Rent summary */}
+      <div className="rent-summary">
+        <div>
+          <span>{owner ? "Total unpaid rent" : "Your unpaid rent"}</span>
+          <h2>{rupees(due)}</h2>
+        </div>
+
+        <div className="rent-summary-icon">₹</div>
+      </div>
 
       {late > 0 && (
-        <p
-          role="alert"
-          className="mb-4 rounded-lg bg-red-50 p-3 text-red-800"
-        >
+        <p role="alert" className="rent-overdue-alert">
           {owner
             ? `Overdue payments: ${late}`
             : "Your rent is overdue. Please pay your PG owner."}
         </p>
       )}
 
-      <div className="scroll">
-
+      {/* Desktop and tablet table */}
+      <div className="scroll rent-table">
         <table>
-
           <thead>
             <tr>
               <th>Tenant</th>
               <th>Month</th>
               <th>Amount</th>
-              <th>Due</th>
+              <th>Due date</th>
               <th>Status</th>
               {owner && <th>Action</th>}
             </tr>
           </thead>
 
           <tbody>
-
             {rows.map((r, i) => (
-
               <tr key={r.recordId || i}>
-
                 <td>{r.tenant}</td>
-
                 <td>{r.month}</td>
-
                 <td>{rupees(r.amount)}</td>
-
                 <td>{day(r.duedate)}</td>
-
                 <td>
-                  <span
-                    className={`badge ${overdue(r)
-                        ? "late"
-                        : unpaid(r)
-                          ? "wait"
-                          : "ok"
-                      }`}
-                  >
-                    {overdue(r) ? "Overdue" : r.status}
+                  <span className={`badge ${statusClass(r)}`}>
+                    {statusLabel(r)}
                   </span>
                 </td>
-
                 {owner && (
-                  <td>
-                    {overdue(r) && reminder(r)}
-                  </td>
+                  <td>{overdue(r) && reminder(r)}</td>
                 )}
-
               </tr>
-
             ))}
-
           </tbody>
-
         </table>
+      </div>
 
+      {/* Mobile rent cards */}
+      <div className="rent-mobile-list">
+        {rows.map((r, i) => (
+          <article className="rent-mobile-card" key={r.recordId || i}>
+            <div className="rent-card-heading">
+              <div>
+                <span className="rent-label">
+                  {owner ? "TENANT" : "RENT PAYMENT"}
+                </span>
+                <h3>{owner ? r.tenant : r.month}</h3>
+              </div>
+
+              <span className={`badge ${statusClass(r)}`}>
+                {statusLabel(r)}
+              </span>
+            </div>
+
+            <div className="rent-card-amount">
+              <span>Rent amount</span>
+              <strong>{rupees(r.amount)}</strong>
+            </div>
+
+            <div className="rent-card-details">
+              {owner && (
+                <p>
+                  <span>Month</span>
+                  <strong>{r.month || "—"}</strong>
+                </p>
+              )}
+
+              <p>
+                <span>Due date</span>
+                <strong>{day(r.duedate) || "—"}</strong>
+              </p>
+            </div>
+
+            {owner && overdue(r) && reminder(r) && (
+              <div className="rent-card-action">
+                {reminder(r)}
+              </div>
+            )}
+          </article>
+        ))}
       </div>
     </>
   );
 }
+
