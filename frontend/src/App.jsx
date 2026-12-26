@@ -30,10 +30,10 @@ const rupees = (n) =>
 const day = (d) =>
   d
     ? new Date(d).toLocaleDateString("en-IN", {
-        day: "numeric",
-        month: "short",
-        year: "numeric",
-      })
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    })
     : "";
 
 // =====================================
@@ -41,6 +41,7 @@ const day = (d) =>
 // =====================================
 
 export default function App() {
+  
   const [user, setUser] = useState(() => {
     try {
       return JSON.parse(sessionStorage.getItem("user"));
@@ -48,6 +49,8 @@ export default function App() {
       return null;
     }
   });
+
+  
 
   const save = (u) => {
     if (u) {
@@ -172,17 +175,13 @@ function Dashboard({ user, logout }) {
     setSidebarOpen(false);
   };
 
+  
   return (
-    <main className="app-layout">
+    <main className="app-layout min-h-screen bg-[#F7F8FA]">
 
-      {/* =================================
-          MOBILE TOP HEADER
-      ================================= */}
-
+      {/* Mobile Header */}
       <div className="mobile-topbar">
-
         <h1>PGConnect</h1>
-
         <button
           className="mobile-menu-btn"
           onClick={() => setSidebarOpen(true)}
@@ -192,13 +191,9 @@ function Dashboard({ user, logout }) {
         >
           ☰
         </button>
-
       </div>
 
-      {/* =================================
-          SIDEBAR OVERLAY
-      ================================= */}
-
+      {/* Sidebar Overlay */}
       {sidebarOpen && (
         <div
           className="sidebar-overlay"
@@ -207,18 +202,25 @@ function Dashboard({ user, logout }) {
         />
       )}
 
-      {/* =================================
-          SIDEBAR NAVIGATION
-      ================================= */}
-
+      {/* Sidebar */}
       <header
         id="pg-sidebar"
         className={`sidebar ${sidebarOpen ? "sidebar-open" : ""}`}
       >
+        <div className="px-6 py-7 border-b border-white/10">
+          <h1 className="text-2xl font-bold tracking-wide text-white">
+            PG<span className="text-[#D6AD60]">Connect</span>
+          </h1>
+          <p className="mt-2 text-xs tracking-wider text-slate-400 uppercase">
+            {user.role === "owner" ? "Owner Portal" : "Tenant Portal"}
+          </p>
+        </div>
 
-        <h1>PGConnect</h1>
+        <nav className="px-4 py-6 flex flex-col gap-2" aria-label="Main navigation">
 
-        <nav aria-label="Main navigation">
+          <p className="px-3 mb-2 text-xs font-semibold uppercase tracking-widest text-slate-400">
+            Workspace
+          </p>
 
           {Object.entries(pages)
             .filter(([key]) =>
@@ -226,23 +228,24 @@ function Dashboard({ user, logout }) {
               ["announcements", "rent", "complaints"].includes(key)
             )
             .map(([key, label]) => (
-
               <button
                 key={key}
                 type="button"
                 aria-pressed={page === key}
                 onClick={() => navigate(key)}
+                className={`w-full rounded-xl px-4 py-3 text-left text-sm font-medium transition-all duration-200 ${
+                  page === key
+                    ? "bg-[#D6AD60] text-[#101B35] shadow-md"
+                    : "text-slate-300 hover:bg-white/10 hover:text-white"
+                }`}
               >
                 {label}
               </button>
-
             ))}
-
-          {/* LOGOUT */}
 
           <button
             type="button"
-            className="logout-btn"
+            className="logout-btn mt-8 w-full rounded-xl px-4 py-3 text-left text-sm font-medium text-red-300 hover:bg-red-500/10"
             onClick={() => {
               setSidebarOpen(false);
               logout();
@@ -250,65 +253,72 @@ function Dashboard({ user, logout }) {
           >
             Log out
           </button>
-
         </nav>
-
       </header>
 
-      {/* =================================
-          MAIN DASHBOARD CONTENT
-      ================================= */}
+      {/* Dashboard Content */}
+      <section className="dashboard-content min-h-screen px-5 py-8 md:px-10">
 
-      <section className="dashboard-content">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p className="mb-1 text-sm font-medium text-slate-500">
+              {user.role === "owner" ? "Owner Dashboard" : "Tenant Dashboard"}
+            </p>
 
-        {/* Welcome message */}
+            <h2 className="text-2xl font-bold tracking-tight text-[#101B35] md:text-3xl">
+              Welcome, {user.role === "owner"
+                ? "Owner"
+                : user.name || "there"} 👋
+            </h2>
 
-        <p className="text-2xl font-extrabold">
-          Hi,{" "}
-          {user.role === "owner"
-            ? "Owner"
-            : user.name || "there"}{" "}
-          👋
-        </p>
+            <p className="mt-2 text-sm text-slate-500">
+              Here's what's happening with your PG today.
+            </p>
+          </div>
 
-        {/* Loading and error states */}
+          <div className="rounded-xl border border-[#E8D8B8] bg-white px-4 py-3">
+            <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
+              Account
+            </p>
+            <p className="mt-1 text-sm font-semibold capitalize text-[#101B35]">
+              {user.role}
+            </p>
+          </div>
+        </div>
 
+        {/* Loading and Error States */}
         {page !== "complaints" && error && (
-          <p role="alert">{error}</p>
+          <p
+            role="alert"
+            className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700"
+          >
+            {error}
+          </p>
         )}
 
         {page !== "complaints" && !error && !rows && (
-          <p>Loading {page}…</p>
+          <p className="rounded-xl bg-white p-5 text-sm text-slate-500 shadow-sm">
+            Loading {page}...
+          </p>
         )}
 
         {rows?.length === 0 && (
-          <p>No {page} yet. Add entries in BuildFree.</p>
+          <p className="rounded-xl bg-white p-5 text-sm text-slate-500 shadow-sm">
+            No {page} yet. Add entries in BuildFree.
+          </p>
         )}
 
-        {/* Dashboard pages */}
-
+        {/* Dashboard Pages */}
         {rows?.length > 0 && (
-          <>
-            {page === "rooms" && (
-              <Rooms rows={rows} />
-            )}
-
-            {page === "tenants" && (
-              <Tenants rows={rows} />
-            )}
-
-            {page === "announcements" && (
-              <Announcements rows={rows} />
-            )}
-
-            {page === "rent" && (
-              <Rent rows={rows} user={user} />
-            )}
-          </>
+          <div className="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm md:p-7">
+            {page === "rooms" && <Rooms rows={rows} />}
+            {page === "tenants" && <Tenants rows={rows} />}
+            {page === "announcements" && <Announcements rows={rows} />}
+            {page === "rent" && <Rent rows={rows} user={user} />}
+          </div>
         )}
 
         {/* Complaints */}
-
         {page === "complaints" && (
           user.role === "owner" ? (
             <OwnerComplaints token={user.token} />
@@ -318,9 +328,9 @@ function Dashboard({ user, logout }) {
         )}
 
       </section>
-
     </main>
   );
+
 }
 
 // =====================================
@@ -499,7 +509,7 @@ function Rent({ rows, user }) {
           )
         );
       })
-      .catch(() => {});
+      .catch(() => { });
   }, [owner, user.token]);
 
   // Payment status
@@ -600,13 +610,12 @@ function Rent({ rows, user }) {
 
                 <td>
                   <span
-                    className={`badge ${
-                      overdue(r)
+                    className={`badge ${overdue(r)
                         ? "late"
                         : unpaid(r)
-                        ? "wait"
-                        : "ok"
-                    }`}
+                          ? "wait"
+                          : "ok"
+                      }`}
                   >
                     {overdue(r) ? "Overdue" : r.status}
                   </span>
